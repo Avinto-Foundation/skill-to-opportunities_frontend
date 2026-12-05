@@ -1,16 +1,24 @@
 import { Route, Routes } from "react-router-dom";
 
+import ProtectedRoute from "./auth/ProtectedRoute";
+import Layout from "./components/Layout";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
+import ProfilePage from "./pages/ProfilePage";
 import RegisterPage from "./pages/RegisterPage";
 
 /** Application routes. */
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
+      <Route element={<Layout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route element={<ProtectedRoute roles={["candidate"]} />}>
+          <Route path="/profile" element={<ProfilePage />} />
+        </Route>
+      </Route>
     </Routes>
   );
 }

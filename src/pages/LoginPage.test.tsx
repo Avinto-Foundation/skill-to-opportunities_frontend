@@ -6,6 +6,9 @@ import * as authApi from "../api/auth";
 import { ApiError } from "../api/client";
 import LoginPage from "./LoginPage";
 
+const login = vi.fn();
+vi.mock("../auth/AuthContext", () => ({ useAuth: () => ({ login }) }));
+
 const navigate = vi.fn();
 vi.mock("react-router-dom", async (orig) => ({ ...(await orig<typeof import("react-router-dom")>()), useNavigate: () => navigate }));
 
@@ -20,7 +23,7 @@ function setup() {
 beforeEach(() => {
   vi.restoreAllMocks();
   navigate.mockClear();
-  localStorage.clear();
+  login.mockReset();
 });
 
 describe("LoginPage form", () => {
@@ -39,7 +42,7 @@ describe("LoginPage form", () => {
     expect(spy).not.toHaveBeenCalled();
   });
 
-  it("logs in, stores tokens and goes home", async () => {
+  it("logs in through the auth state and goes home", async () => {
     const spy = vi.spyOn(authApi, "loginUser").mockResolvedValue({ access: "a1", refresh: "r1" });
     setup();
     await userEvent.type(screen.getByLabelText("Email"), "neha@example.com");
@@ -47,7 +50,7 @@ describe("LoginPage form", () => {
     await userEvent.click(screen.getByRole("button", { name: "Log in" }));
     await waitFor(() => expect(navigate).toHaveBeenCalledWith("/"));
     expect(spy).toHaveBeenCalledWith("neha@example.com", "Str0ng-Pass-123");
-    expect(localStorage.getItem("access")).toBe("a1");
+    expect(login).toHaveBeenCalledWith({ access: "a1", refresh: "r1" });
   });
 
   it("shows an error for wrong credentials", async () => {

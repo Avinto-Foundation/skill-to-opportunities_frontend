@@ -3,11 +3,13 @@ import { Link, useNavigate } from "react-router-dom";
 
 import { loginUser } from "../api/auth";
 import { ApiError } from "../api/client";
+import { useAuth } from "../auth/AuthContext";
 import FormField from "../components/FormField";
 
-/** Login form. Saves the tokens and goes to the home page on success. */
+/** Login form. Logs the user in and goes to the home page on success. */
 export default function LoginPage() {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
@@ -26,8 +28,7 @@ export default function LoginPage() {
     setLoading(true);
     try {
       const tokens = await loginUser(email.trim(), password);
-      localStorage.setItem("access", tokens.access);
-      localStorage.setItem("refresh", tokens.refresh);
+      await login(tokens);
       navigate("/");
     } catch (err) {
       setFormError(err instanceof ApiError && err.status === 401 ? "Email or password is incorrect." : "Could not log in. Please try again.");
