@@ -25,7 +25,12 @@ export default function Layout() {
           <Link to="/openings">Openings</Link>
           {user ? (
             <>
-              {user.role === "candidate" && <Link to="/profile">My profile</Link>}
+            {user.role === "candidate" && (
+  <>
+    <Link to="/profile">My profile</Link>
+    <Link to="/applications">My applications</Link>
+  </>
+)}
               <span className="nav-user">{user.full_name || user.email}</span>
               <button type="button" className="link-button" onClick={handleLogout}>
                 Log out

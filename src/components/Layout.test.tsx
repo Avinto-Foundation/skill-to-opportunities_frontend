@@ -36,7 +36,8 @@ describe("Layout", () => {
   it("shows the profile link and log out for a candidate", async () => {
     user = { id: 1, email: "c@example.com", full_name: "Neha", role: "candidate" };
     setup();
-    expect(screen.getByRole("link", { name: "My profile" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "My profile" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "My applications" })).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Log out" }));
     expect(logout).toHaveBeenCalled();
   });
@@ -45,5 +46,6 @@ describe("Layout", () => {
     user = { id: 2, email: "hr@example.com", full_name: "HR", role: "employer" };
     setup();
     expect(screen.queryByRole("link", { name: "My profile" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "My applications" })).not.toBeInTheDocument();
   });
 });
