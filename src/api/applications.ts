@@ -15,6 +15,7 @@ export interface Application {
   company_name: string;
   opening_is_open: boolean;
   status: ApplicationStatus;
+  rejection_reason: string;
   submitted_at: string;
   status_changed_at: string | null;
   score: number | null;

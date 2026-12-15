@@ -22,6 +22,7 @@ const sampleApplication: applicationsApi.Application = {
   company_name: "Example Company",
   opening_is_open: true,
   status: "submitted",
+  rejection_reason: "",
   submitted_at: "2026-12-14T10:00:00Z",
   status_changed_at: "2026-12-14T10:00:00Z",
   score: 85,
@@ -110,7 +111,7 @@ describe("MyApplicationsPage", () => {
     expect(await screen.findByText("Withdrawn")).toBeInTheDocument();
   });
 
-  it("does not allow withdrawing a rejected application", async () => {
+    it("does not allow withdrawing a rejected application", async () => {
     vi.mocked(applicationsApi.getMyApplications).mockResolvedValue([
       { ...sampleApplication, status: "rejected" },
     ]);
@@ -122,5 +123,25 @@ describe("MyApplicationsPage", () => {
     expect(
       screen.queryByRole("button", { name: "Withdraw application" }),
     ).not.toBeInTheDocument();
+  });
+
+  it("displays the employer's rejection reason", async () => {
+    vi.mocked(applicationsApi.getMyApplications).mockResolvedValue([
+      {
+        ...sampleApplication,
+        status: "rejected",
+        rejection_reason: "Your Python skills need further development.",
+      },
+    ]);
+
+    setup();
+
+    await screen.findByText("Junior Python Developer");
+
+    expect(
+      screen.getByText("Your Python skills need further development."),
+    ).toBeInTheDocument();
+
+    expect(screen.getByText("Employer's feedback:")).toBeInTheDocument();
   });
 });

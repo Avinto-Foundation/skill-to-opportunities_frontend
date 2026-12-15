@@ -98,7 +98,13 @@ export default function MyApplicationsPage() {
             <p>
               Status: <strong>{formatStatus(application.status)}</strong>
             </p>
-
+            {application.status === "rejected" &&
+                application.rejection_reason && (
+                    <section aria-label="Rejection reason">
+                        <strong>Employer's feedback:</strong>
+                        <p>{application.rejection_reason}</p>
+                    </section>
+                )}
             <p>Match score: {application.score ?? "Not available"}</p>
             <p>Applied: {formatDate(application.submitted_at)}</p>
 
