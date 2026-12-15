@@ -9,6 +9,9 @@ export default function HomePage() {
     <main>
       <h1>Skill-to-Opportunities</h1>
       <p>Turn your project work into a skills portfolio and find openings that fit.</p>
+      <p>
+        <Link to="/openings">Browse openings</Link>
+      </p>
       {user ? (
         user.role === "candidate" && (
           <p>

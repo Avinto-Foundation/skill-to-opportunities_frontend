@@ -22,6 +22,7 @@ export default function Layout() {
           Skill-to-Opportunities
         </Link>
         <nav aria-label="Main">
+          <Link to="/openings">Openings</Link>
           {user ? (
             <>
               {user.role === "candidate" && <Link to="/profile">My profile</Link>}
