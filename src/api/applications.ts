@@ -23,33 +23,48 @@ export interface Application {
 }
 
 export interface ApplicationDetail extends Application {
-  snapshot: {
-    profile: {
-      full_name: string;
-      email: string;
-      headline: string;
-      bio: string;
-      skills: string[];
-    };
-    projects: {
-      id: number;
-      title: string;
-      description: string;
-      link_type: string;
-      url: string;
-      skills: string[];
-    }[];
-    match: {
-      score: number | null;
-      label: string;
-      [key: string]: unknown;
-    };
+  snapshot: ApplicationSnapshot;
+}
+
+export interface ApplicationSnapshot {
+  profile: {
+    full_name: string;
+    email: string;
+    headline: string;
+    bio: string;
+    skills: string[];
   };
+  projects: {
+    id: number;
+    title: string;
+    description: string;
+    link_type: string;
+    url: string;
+    skills: string[];
+  }[];
+  match: {
+    score: number | null;
+    label: string;
+    [key: string]: unknown;
+  };
+}
+
+export interface EmployerApplication extends Application {
+  candidate_name: string;
+}
+
+export interface EmployerApplicationDetail extends EmployerApplication {
+  snapshot: ApplicationSnapshot;
 }
 
 export interface ApplyInput {
   opening: number;
   project_ids?: number[];
+}
+
+export interface UpdateApplicationInput {
+  status: "under_review" | "shortlisted" | "rejected";
+  rejection_reason?: string;
 }
 
 /** Submit an application to an opening. */
@@ -69,7 +84,7 @@ export function getMyApplications(token: string): Promise<Application[]> {
   return request<Application[]>("/api/applications/mine/", { token });
 }
 
-/** Get one application with its submitted snapshot. */
+/** Get one candidate application with its submitted snapshot. */
 export function getMyApplication(
   token: string,
   id: number,
@@ -79,7 +94,7 @@ export function getMyApplication(
   });
 }
 
-/** Withdraw an application. Withdrawal is final. */
+/** Withdraw a candidate application. */
 export function withdrawApplication(
   token: string,
   id: number,
@@ -88,6 +103,59 @@ export function withdrawApplication(
     `/api/applications/mine/${id}/withdraw/`,
     {
       method: "POST",
+      token,
+    },
+  );
+}
+
+/** List applications received by the logged-in employer. */
+export function getReceivedApplications(
+  token: string,
+  filters?: {
+    opening?: number;
+    status?: ApplicationStatus;
+  },
+): Promise<EmployerApplication[]> {
+  const params = new URLSearchParams();
+
+  if (filters?.opening !== undefined) {
+    params.set("opening", String(filters.opening));
+  }
+
+  if (filters?.status) {
+    params.set("status", filters.status);
+  }
+
+  const query = params.toString();
+
+  return request<EmployerApplication[]>(
+    `/api/applications/received/${query ? `?${query}` : ""}`,
+    { token },
+  );
+}
+
+/** Get one received application with its frozen candidate snapshot. */
+export function getReceivedApplication(
+  token: string,
+  id: number,
+): Promise<EmployerApplicationDetail> {
+  return request<EmployerApplicationDetail>(
+    `/api/applications/received/${id}/`,
+    { token },
+  );
+}
+
+/** Update the status of an application received by the employer. */
+export function updateReceivedApplication(
+  token: string,
+  id: number,
+  input: UpdateApplicationInput,
+): Promise<EmployerApplicationDetail> {
+  return request<EmployerApplicationDetail>(
+    `/api/applications/received/${id}/`,
+    {
+      method: "PATCH",
+      body: input,
       token,
     },
   );
