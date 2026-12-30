@@ -50,7 +50,9 @@ describe("Layout", () => {
 
     setup();
 
-    expect(screen.getByRole("link", { name: "My profile" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /My Profile Candidate/ }),
+    ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "My applications" })).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Received applications" })).not.toBeInTheDocument();
 

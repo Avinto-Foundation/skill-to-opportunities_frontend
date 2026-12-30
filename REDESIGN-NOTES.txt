@@ -1,0 +1,19 @@
+Skill-to-Opportunities frontend visual redesign
+
+Updated files:
+- index.html: page metadata and typography font loading
+- src/index.css: shared design system, responsive layouts, light/dark themes, accessibility states
+- src/components/Layout.tsx: responsive navigation, active links, theme selector, footer
+- src/pages/HomePage.tsx: redesigned landing page
+
+All other application source files and API integrations are preserved from the uploaded project.
+
+Apply:
+1. Keep a backup of your current frontend folder.
+2. Extract this ZIP into your existing frontend folder and allow the four updated files to be replaced.
+3. Keep your existing .env file. It is intentionally not included in this ZIP.
+4. In the VS Code terminal, run: npm ci
+5. Then run: npm run build
+6. Then run: npm test -- --run
+
+Note: Build/test validation could not be completed in this environment because npm dependency installation timed out and the local node_modules was incomplete. Please run the commands above locally before committing.

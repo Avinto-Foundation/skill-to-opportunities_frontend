@@ -1,0 +1,36 @@
+Skill-to-Opportunities — Frontend profile features
+
+This frontend package matches the companion backend update package:
+skill-to-opportunities-backend-profile-features.zip
+
+Features added:
+- Candidate profile redesigned as a professional profile with picture upload, headline, about, education, skills and project evidence.
+- Separate My CV / Resume page with PDF upload, replace, preview and remove.
+- Employer profile form for company information and hiring-contact details.
+- Browse Candidates page for employers.
+- Candidate detail page with education, skills, projects and protected CV download.
+- Authenticated file requests so private profile pictures and CVs are not exposed through unauthenticated direct media URLs.
+- Candidate navigation: My profile, My applications, My CV.
+- Employer navigation: My openings, Received applications, Browse candidates, Employer profile.
+
+Important integration order:
+1. Apply the companion backend update first and run its migrations.
+2. Replace your current frontend source with this archive's files. Keep your local .env file unchanged.
+3. In the frontend VS Code terminal run: npm ci
+4. Then run: npm run build
+5. Then run: npm test -- --run
+6. Start the frontend with: npm run dev
+
+API expectations:
+- Candidate profile endpoints under /api/profiles/
+- Employer profile endpoint /api/employers/me/
+- Candidate photo and CV endpoints are protected and require JWT authorization.
+- The candidate directory endpoint is restricted by the backend to verified employers.
+
+Privacy:
+- Candidate profiles and uploaded files are accessible to the candidate and verified employers only.
+- Other candidates, public visitors and unverified employers cannot access them.
+- The frontend hides candidate browsing from candidates, but the backend remains the authority for access control.
+
+Validation note:
+The source was inspected and packaged. Dependency installation in the preparation environment timed out, so a complete TypeScript build and Vitest run could not be completed here. Run the build and tests in your local VS Code terminal after applying the matching backend update.

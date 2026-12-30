@@ -43,6 +43,12 @@ const profile: profilesApi.MyProfile = {
   headline: "Junior Developer",
   bio: "Learning web development",
   is_public: true,
+  current_qualification: "Bachelor's Degree",
+  institution: "Example University",
+  field_of_study: "Computer Science",
+  graduation_year: 2026,
+  profile_picture_url: "https://example.com/profile.png",
+  cv_url: "https://example.com/cv.pdf",
   skills: [],
   projects: [
     {
