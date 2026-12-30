@@ -12,6 +12,10 @@ import RegisterPage from "./pages/RegisterPage";
 import MyApplicationsPage from "./pages/MyApplicationsPage";
 import EmployerApplicationsPage from "./pages/EmployerApplicationsPage";
 import EmployerOpeningsPage from "./pages/EmployerOpeningsPage";
+import CVPage from "./pages/CVPage";
+import EmployerProfilePage from "./pages/EmployerProfilePage";
+import CandidateDirectoryPage from "./pages/CandidateDirectoryPage";
+import CandidateDetailPage from "./pages/CandidateDetailPage";
 
 export default function App() {
   return (
@@ -27,6 +31,7 @@ export default function App() {
         <Route element={<ProtectedRoute roles={["candidate"]} />}>
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/applications" element={<MyApplicationsPage />} />
+          <Route path="/cv" element={<CVPage />} />
         </Route>
 
         {/* Employer-only pages */}
@@ -39,6 +44,9 @@ export default function App() {
             path="/employer/applications"
             element={<EmployerApplicationsPage />}
           />
+          <Route path="/employer/profile" element={<EmployerProfilePage />} />
+          <Route path="/employer/candidates" element={<CandidateDirectoryPage />} />
+          <Route path="/employer/candidates/:id" element={<CandidateDetailPage />} />
         </Route>
       </Route>
     </Routes>
